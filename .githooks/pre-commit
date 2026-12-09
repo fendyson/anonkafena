@@ -1,0 +1,26 @@
+#!/bin/sh
+# Защита от случайной публикации секретов.
+# Устанавливается один раз: python scripts/install_hooks.py
+
+set -e
+
+# 1. .env и прочие локальные конфиги не должны попадать в коммит
+if git diff --cached --name-only | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+    echo ""
+    echo "ОШИБКА: в коммит попал файл .env (или другой .env.*)."
+    echo "Он содержит токен бота и не должен публиковаться."
+    echo "Уберите его: git reset HEAD .env"
+    exit 1
+fi
+
+# 2. Проверяем staged-файлы на токены и ключи
+STAGED=$(git diff --cached --name-only --diff-filter=ACM)
+if [ -n "$STAGED" ]; then
+    if ! python scripts/check_secrets.py $STAGED; then
+        echo ""
+        echo "Коммит отменён: в файлах найдены секреты."
+        exit 1
+    fi
+fi
+
+exit 0

@@ -1,0 +1,22 @@
+# Нормализуем переводы строк: в репозитории LF, в рабочей копии — как принято в ОС
+* text=auto eol=lf
+
+*.py text eol=lf
+*.md text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+
+# Windows-скрипты оставляем с CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Бинарные файлы
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.db binary

@@ -1,0 +1,41 @@
+# Секреты и локальная конфигурация — НИКОГДА не коммитить
+.env
+.env.*
+!.env.example
+
+# База данных и пользовательские данные
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Логи
+*.log
+logs/
+
+# Редакторы и ОС
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Vercel CLI
+.vercel/
+node_modules/
+
+# Локальные заметки
+NOTES.md
+TODO.md
